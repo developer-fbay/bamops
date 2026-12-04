@@ -52,7 +52,7 @@ const SCH = {
 
 const caseNo = (i) => `case_${String(i + 1).padStart(2, '0')}`;
 const redact = (len, label) =>
-  `<span class="redact" role="img" aria-label="${label}" title="nice try" style="width:${len}ch"></span>`;
+  `<span class="redact" role="img" aria-label="${label}" style="width:${len}ch"></span>`;
 
 const CHEV = '<svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>';
 
@@ -72,11 +72,11 @@ $('#case-count').textContent = String(CASES.length).padStart(2, '0');
 // The side card is visual only; each row carries its own write-up, which screen readers
 // get on every width and everyone gets inline on narrow screens where the card is hidden.
 $('#sys-list').innerHTML = CASES.map((c, i) => `<li>
-  <button type="button" class="row" data-i="${i}" aria-pressed="false">
+  <a class="row" href="/case/${c.slug}" data-i="${i}">
     <span class="i">${String(i + 1).padStart(2, '0')}</span>
     <span class="t"><b>${c.name}</b><span>${c.sector} — ${c.note}</span></span>
     <span class="r"><span class="tag">${c.tag}</span>${CHEV}</span>
-  </button>
+  </a>
   <div class="wu">
     <div class="case-top wu-top" aria-hidden="true"><i></i><i></i><i></i><span>${caseNo(i)}</span><span class="wu-ok">solved</span></div>
     <div class="wu-body">${writeup(c)}</div>
@@ -86,9 +86,8 @@ $('#sys-list').innerHTML = CASES.map((c, i) => `<li>
 const prev = $('#prev');
 const sysList = $('#sys-list');
 const rows = [...sysList.querySelectorAll('.row')];
-// Hovering previews a case; clicking one locks the card to it until a click lands anywhere
-// that isn't a case row or the card itself, or the locked row is clicked again.
-let shown = -1, pinned = -1;
+// Hovering or focusing a row previews it in the side card; clicking opens that case page.
+let shown = -1;
 
 function showCase(i) {
   if (i === shown) return;
@@ -98,23 +97,9 @@ function showCase(i) {
   if (MOTION) G.fromTo(prev.children, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .28, stagger: .04, ease: 'power2.out' });
 }
 
-function pinCase(i) {
-  pinned = i;
-  rows.forEach((r, k) => {
-    r.setAttribute('aria-pressed', String(k === i));
-    r.classList.toggle('locked', k === i);
-  });
-  prev.classList.toggle('locked', i >= 0);
-  if (i >= 0) showCase(i);
-}
-
 rows.forEach((r, i) => {
-  r.addEventListener('mouseenter', () => { if (pinned < 0) showCase(i); });
-  r.addEventListener('focus', () => { if (pinned < 0) showCase(i); });
-  r.addEventListener('click', () => pinCase(pinned === i ? -1 : i));
-});
-document.addEventListener('click', (e) => {
-  if (pinned >= 0 && !e.target.closest('.row, #prev')) pinCase(-1);
+  r.addEventListener('mouseenter', () => showCase(i));
+  r.addEventListener('focus', () => showCase(i));
 });
 showCase(0);
 
@@ -366,7 +351,7 @@ const TYPED = [
   '.hero p', '#type',
   '.head .n', '.head h2', '.head .meta',
   '.cases-intro', '.row .i', '.row .t b', '.row .t span', '.row .tag',
-  '.tabs button', '.contact p', '.contact a.mail',
+  '.tabs button', '.contact p',
   'footer span', 'footer a',
 ].join(',');
 
@@ -612,9 +597,8 @@ function cmdStack() {
 }
 
 function cmdContact() {
-  const mail = $('.contact a.mail').textContent;
   write(esc($('.contact p').textContent));
-  write(`<a href="mailto:${esc(mail)}">${esc(mail)}</a>`);
+  write('<i>use the form — it drops into the Bamops team chat</i>');
   write('');
 }
 
@@ -769,8 +753,7 @@ function buildDoc() {
   gap();
   indent('  ', $('.contact p').textContent, HI, W - 2);
   gap();
-  const mail = $('.contact a.mail').textContent;
-  row(['  ', ''], [mail, KEY, 'mailto:' + mail]);
+  indent('  ', 'use the form — Bamops team chat', MUT, W - 2);
   gap();
   gap();
 

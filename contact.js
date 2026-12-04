@@ -1,7 +1,7 @@
 /* Contact form, dressed as an AI chat window. Shared by the home page and every case page:
    each has an empty <div class="ai" data-chat> that this fills. It only looks like an AI.
-   Sending hands the message to the visitor's mail app, since a static site has nowhere
-   else to put it. On a case page the greeting and subject mention that case. */
+   Sending still opens a mailto so the message can leave a static site; the copy frames it
+   as landing in the Bamops team chat. On a case page the greeting mentions that case. */
 (() => {
   'use strict';
   const mount = document.querySelector('[data-chat]');
@@ -26,12 +26,12 @@
   const slug = document.body.dataset.case;
   const about = slug && typeof CASES !== 'undefined' ? CASES.find((c) => c.slug === slug) : null;
   const greeting = about
-    ? `Liked ${esc(about.name)}? Tell us what you need built, fixed or quietly automated. Add the skills you're after and a real human gets back to you. Usually within a working day.`
-    : 'Hi. What needs building, fixing or quietly automating? Add the skills you\'re after, describe the mess, and a real human gets back to you. Usually within a working day.';
+    ? `Liked ${esc(about.name)}? Drop a message into the Bamops team chat. Add the skills you're after and someone in the group will pick it up. Usually within a working day.`
+    : 'Hi. Drop a message into the Bamops team chat. Add the skills you\'re after, describe the mess, and someone in the group will pick it up. Usually within a working day.';
 
   const AV = '<span class="ai-av" aria-hidden="true"><img src="/assets/bamops-mark-for-dark-bg.svg" alt="" width="13" height="17"></span>';
 
-  mount.innerHTML = `<div class="case-top"><i></i><i></i><i></i><span>bamops — new chat</span><span>1 human online</span></div>
+  mount.innerHTML = `<div class="case-top"><i></i><i></i><i></i><span>bamops — team chat</span><span>humans online</span></div>
   <div class="ai-thread" role="log" aria-live="polite">
     <div class="ai-msg">${AV}<p>${greeting}</p></div>
   </div>
@@ -66,7 +66,7 @@
         </div>
       </div>
       <span class="ai-model">humans-1.0</span>
-      <button type="submit" class="ai-send" aria-label="Send">
+      <button type="submit" class="ai-send" aria-label="Send to Bamops chat">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg>
       </button>
     </div>
@@ -161,7 +161,7 @@
     const email = emailIn.value.trim();
     if (!name) { toast('A name, please. "Hey you" feels cold.'); nameIn.focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      toast('We\'ll need an email to reply to. The pigeon retired.');
+      toast('We\'ll need an email so the group can reply. The pigeon retired.');
       emailIn.focus();
       return;
     }
@@ -179,16 +179,16 @@
       '',
       msg,
     ].filter((l, i) => l || i > 3).join('\n');
-    const subject = `New enquiry from ${name} via the Bamops site${about ? ` (re: ${about.name})` : ''}`;
+    const subject = `Bamops chat · ${name}${about ? ` (re: ${about.name})` : ''}`;
     const href = `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
     text.value = ''; fit(); syncSend();
     picked.clear(); renderChips();
 
-    const thinking = bot('<div class="ai-dots" aria-label="Thinking"><i></i><i></i><i></i></div>');
+    const thinking = bot('<div class="ai-dots" aria-label="Sending"><i></i><i></i><i></i></div>');
     setTimeout(() => {
       thinking.remove();
-      bot('<p>Thinking done. Opening your mail app with all of that filled in. Hit send there and a real human takes it from here.</p>');
+      bot('<p>Dropped into the Bamops team chat. Someone in the group will pick it up. If your mail app opens, hit send there — that\'s how it gets in for now.</p>');
       window.location.href = href;
     }, MOTION ? 1100 : 0);
   });

@@ -474,6 +474,7 @@ section {
   color: inherit;
   font: inherit;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
   position: relative;
   transition: background 0.25s;
@@ -539,21 +540,6 @@ section {
 .row.on .arw {
   transform: translateX(3px);
   color: var(--acc);
-}
-@media (min-width: 981px) {
-  .row.locked .i {
-    color: var(--acc);
-  }
-  .prev {
-    transition: border-color 0.25s;
-  }
-  .prev.locked {
-    border-color: color-mix(in srgb, var(--acc) 45%, transparent);
-  }
-  .prev.locked .case-top span:first-of-type::after {
-    content: " · pinned";
-    color: var(--acc);
-  }
 }
 .wu {
   position: absolute;
@@ -712,7 +698,6 @@ section {
   height: 1em;
   background: var(--redact);
   border-radius: 2px;
-  cursor: help;
   vertical-align: -0.15em;
 }
 .sch {
@@ -909,20 +894,7 @@ section {
   font: 400 clamp(19px, 2.6vw, 30px) var(--sans);
   letter-spacing: -0.025em;
   color: var(--fg);
-  max-width: 16ch;
-}
-.contact a.mail {
-  font: 400 13px var(--mono);
-  color: var(--fg-2);
-  border-bottom: 1px solid var(--line-2);
-  padding-bottom: 3px;
-  transition:
-    color 0.2s,
-    border-color 0.2s;
-}
-.contact a.mail:hover {
-  color: var(--acc);
-  border-color: var(--acc);
+  max-width: 18ch;
 }
 .sr {
   position: absolute;
