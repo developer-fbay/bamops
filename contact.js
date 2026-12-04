@@ -1,7 +1,8 @@
 /* Contact form, dressed as an AI chat window. Shared by the home page and every case page:
    each has an empty <div class="ai" data-chat> that this fills. It only looks like an AI.
-   Sending still opens a mailto so the message can leave a static site; the copy frames it
-   as landing in the Bamops team chat. On a case page the greeting mentions that case. */
+   Sending posts to /api/contact (functions/api/contact.js), which checks it for spam and passes
+   it to n8n, which posts it in the Bamops Slack channel. If that fails, the reply offers the
+   same message as a pre-filled email instead. On a case page the greeting mentions that case. */
 (() => {
   'use strict';
   const mount = document.querySelector('[data-chat]');
@@ -36,19 +37,20 @@
     <div class="ai-msg">${AV}<p>${greeting}</p></div>
   </div>
   <form class="ai-box" novalidate>
+    <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="bm_hp" tabindex="-1" autocomplete="off"></label>
     <div class="ai-reply">
       <div class="ai-field">
         <label for="ai-name">name</label>
-        <input id="ai-name" name="name" type="text" autocomplete="name" placeholder="who's asking?">
+        <input id="ai-name" name="name" type="text" autocomplete="name" maxlength="100" placeholder="who's asking?">
       </div>
       <div class="ai-field">
         <label for="ai-email">email</label>
-        <input id="ai-email" name="email" type="email" autocomplete="email" placeholder="company email preferred">
+        <input id="ai-email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="company email preferred">
       </div>
     </div>
     <div class="ai-chips"></div>
     <label class="sr" for="ai-text">Your message</label>
-    <textarea id="ai-text" name="message" rows="2" placeholder="Describe the problem. The awkward ones especially."></textarea>
+    <textarea id="ai-text" name="message" rows="2" maxlength="5000" placeholder="Describe the problem. The awkward ones especially."></textarea>
     <div class="ai-tools">
       <button type="button" class="ai-tool ai-plus" aria-label="Upload media">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
@@ -153,9 +155,31 @@
     return el;
   }
   const bot = (inner) => say(AV + inner, 'ai-msg');
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  form.addEventListener('submit', (e) => {
+  // Anti-spam: a signed token from /api/contact, fetched the first time someone touches the
+  // form and reused for 23 hours. The server drops anything sent under 3s after its token
+  // (a script), so a very quick human just waits out the rest before sending.
+  let token = '';
+  let tokenAt = 0;
+  let tokenP = null;
+  function prep() {
+    if (token && Date.now() - tokenAt < 23 * 3600e3) return Promise.resolve();
+    if (!tokenP) {
+      tokenP = fetch('/api/contact', { cache: 'no-store' })
+        .then((r) => r.json())
+        .then((out) => { if (out && out.token) { token = out.token; tokenAt = Date.now(); } })
+        .catch(() => {})
+        .finally(() => { tokenP = null; });
+    }
+    return tokenP;
+  }
+  form.addEventListener('focusin', prep, { once: true });
+
+  let sending = false;
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (sending) return;
     const msg = text.value.trim();
     const name = nameIn.value.trim();
     const email = emailIn.value.trim();
@@ -181,15 +205,63 @@
     ].filter((l, i) => l || i > 3).join('\n');
     const subject = `Bamops chat · ${name}${about ? ` (re: ${about.name})` : ''}`;
     const href = `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const payload = {
+      name, email, message: msg,
+      skills: skills.map((s) => s.id),
+      case: about ? about.name : '',
+      bm_hp: form.elements.bm_hp.value,
+    };
 
     text.value = ''; fit(); syncSend();
     picked.clear(); renderChips();
 
+    sending = true;
+    send.disabled = true;
     const thinking = bot('<div class="ai-dots" aria-label="Sending"><i></i><i></i><i></i></div>');
-    setTimeout(() => {
-      thinking.remove();
-      bot('<p>Dropped into the Bamops team chat. Someone in the group will pick it up. If your mail app opens, hit send there — that\'s how it gets in for now.</p>');
-      window.location.href = href;
-    }, MOTION ? 1100 : 0);
+    const started = Date.now();
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 35000); // the server retries n8n for up to ~27s
+    let out = {};
+    let ok = false;
+    try {
+      await prep();
+      const wait = tokenAt + 3300 - Date.now();
+      if (token && wait > 0) await sleep(wait);
+      payload.bm_t = token;
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ctrl.signal,
+      });
+      out = await res.json().catch(() => ({}));
+      ok = res.ok && out.ok === true;
+      if (res.status === 400) token = ''; // maybe a stale token: fetch a fresh one next time
+    } catch {
+      // network error or timeout: handled as a failure below
+    } finally {
+      clearTimeout(timer);
+    }
+    // Keep the dots up for a beat, so it reads as a reply rather than a flash.
+    const left = (MOTION ? 1100 : 0) - (Date.now() - started);
+    if (left > 0) await sleep(left);
+    thinking.remove();
+    sending = false;
+    send.disabled = false;
+
+    if (ok) {
+      bot('<p>Dropped into the Bamops team chat. Someone in the group will pick it up, usually within a working day.</p>');
+      return;
+    }
+    // Not sent: put their words back so nothing is lost, and turn the address into a
+    // pre-filled email so there's always a way through.
+    if (!text.value.trim()) {
+      text.value = msg; fit(); syncSend();
+      skills.forEach((s) => picked.add(s.id)); renderChips();
+    }
+    const why = typeof out.message === 'string' && out.message
+      ? out.message
+      : `That didn't reach the team chat. Try again in a minute, or email ${MAIL}.`;
+    bot(`<p>${esc(why).replace(MAIL, `<a href="${esc(href)}">${MAIL}</a>`)}</p>`);
   });
 })();

@@ -89,6 +89,22 @@ Everything that has changed on the site so far, oldest first. Work lives on the 
 
 ---
 
+## 4 Dec 2026
+
+### Contact form sends to Slack
+- The chat form no longer opens the visitor's mail app. Messages go to `/api/contact`, a small Cloudflare Pages Function (`functions/api/contact.js`). It passes them to n8n, which posts them in the Bamops Slack channel. It's the same setup as the Effer Ventures form.
+- Spam protection: a hidden honeypot field, a signed form token that has to be at least 3 seconds old, a same-site check, stricter field checks (no links in names, at most 3 links in a message, only the 8 known skills), a per-visitor limit of 3 messages in 10 minutes, and duplicate sends ignored. Bots that trip the honeypot or the timer are told it worked.
+- If n8n doesn't answer after 3 tries, the message goes straight to Slack through an incoming webhook, marked as a fallback.
+- If it still doesn't send, the bot says so, puts the message and skills back in the box, and turns `contact@bamops.co.uk` into a link to the same message as a pre-filled email.
+- The send button is disabled while a message is on its way, and the fields have length limits.
+- The n8n workflow "Bamops - Contact Form" is built: it checks the message again, escapes it so it can't ping `@channel`, and posts it to Slack.
+- Setup, settings and testing are in `CONTACT-FORM.md`. `npm run dev:pages` runs the form locally.
+
+### Team notes no longer public
+- The site deploys straight from the repo, so `UPDATES.md`, `planning/` and other repo files could be opened on the live site. A small Cloudflare function (`functions/_middleware.js`) now returns "Not found" for them. The pages, case files and images are unchanged.
+
+---
+
 ## Still to do
 - Real details for the A/B Testing project.
 - Questions for the CEO:
@@ -96,6 +112,6 @@ Everything that has changed on the site so far, oldest first. Work lives on the 
   - Which projects are OK to show?
   - Is the copy signed off?
   - Is the domain `bamops.co.uk`?
-- Contact form: send messages straight to us (e.g. Formspree, Supabase or an n8n webhook) instead of opening the visitor's mail app.
+- Contact form: the Slack channel `#bamops-contact-form` is set up in the Legends EOR Slack, next to the Effer Ventures one. The n8n workflow is published and needs the webhook secret. Still to do: add EV lead bot to the channel, set the Cloudflare variables and the rate-limiting rule, and optionally add the Slack fallback webhook (steps in `CONTACT-FORM.md`).
 - A proper 1200×630 share image for link previews.
 - Remaining planned sections: What we do, How we work, plus the polish and launch tasks in `planning/tasks.md`.

@@ -1,0 +1,18 @@
+# Contact form settings for local testing: copy to .dev.vars (git-ignored) and fill in.
+# On Cloudflare Pages, add the same names as encrypted environment variables instead.
+# Never commit real values.
+
+# n8n webhook that receives the form (Production URL from the "Bamops - Contact Form" Webhook node).
+# For local testing, point it at a fake server instead, or every test lands in Slack.
+CONTACT_WEBHOOK_URL=
+
+# n8n Header Auth on that webhook: header name and value. n8n refuses the message without them.
+CONTACT_WEBHOOK_AUTH_HEADER=X-Webhook-Secret
+CONTACT_WEBHOOK_AUTH_VALUE=
+
+# Optional: a long random string that signs the anti-spam form token.
+# If empty, the webhook auth value above is used instead.
+CONTACT_FORM_SECRET=
+
+# Optional: a Slack incoming webhook that gets the message if n8n does not answer.
+CONTACT_FALLBACK_SLACK_URL=

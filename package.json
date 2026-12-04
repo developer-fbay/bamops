@@ -2,6 +2,7 @@
   "name": "bamops",
   "private": true,
   "scripts": {
-    "dev": "npx --yes serve -l 5173 ."
+    "dev": "npx --yes serve -l 5173 .",
+    "dev:pages": "npx --yes wrangler pages dev . --port 8788"
   }
 }

@@ -910,6 +910,14 @@ section {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+/* contact form honeypot: off screen rather than display:none, which some bots skip */
+.hp {
+  position: absolute !important;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
 
 /* contact, dressed as an ai chat window */
 .ai {
@@ -938,6 +946,11 @@ section {
   font-size: 14px;
   line-height: 1.6;
   color: var(--fg-2);
+}
+.ai-msg a {
+  color: var(--acc);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .ai-av {
   width: 28px;
@@ -1250,8 +1263,12 @@ section {
 .ai-send:active {
   transform: scale(0.94);
 }
-.ai-send.idle {
+.ai-send.idle,
+.ai-send:disabled {
   opacity: 0.35;
+}
+.ai-send:disabled {
+  cursor: progress;
 }
 .ai-toast {
   position: absolute;

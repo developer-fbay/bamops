@@ -1,0 +1,10 @@
+# contact form secrets (local copies of the Cloudflare environment variables)
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env
+.env.*
+
+# wrangler (local Pages dev) and npm
+.wrangler/
+node_modules/
