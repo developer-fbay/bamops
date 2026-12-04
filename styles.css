@@ -896,6 +896,12 @@ section {
   color: var(--fg);
   max-width: 18ch;
 }
+.contact .contact-sub {
+  font: 400 13px var(--mono);
+  letter-spacing: 0;
+  color: var(--fg-2);
+  max-width: none;
+}
 .sr {
   position: absolute;
   width: 1px;
