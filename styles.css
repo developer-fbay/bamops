@@ -355,6 +355,16 @@ body.menu-on .spot-lit {
   color: var(--fg-2);
   font-size: clamp(15px, 1.5vw, 17px);
 }
+/* The label above the headline stays on one line at every width: it shrinks with its column
+   (about 27 font-sizes wide in the mono face, letter-spacing included) instead of wrapping. */
+.hero-copy {
+  container-type: inline-size;
+}
+.hero .lbl {
+  max-width: none;
+  white-space: nowrap;
+  font-size: min(clamp(15px, 1.5vw, 17px), 3.5cqi);
+}
 /* tech carousel: two identical lists side by side, slid left by exactly one list's width */
 .stack {
   --gap: 44px;

@@ -1,4 +1,4 @@
-# Design — "Codex-ish"
+# Design: "Codex-ish"
 
 Reference: OpenAI Codex marketing / product pages. Near-black canvas, layered
 greys, crisp white type, monospace details, terminal and diff motifs, almost no
@@ -14,7 +14,7 @@ colour. Calm, expensive, engineered.
 3. **Type does the work.** Big, tight, sans-serif headlines. Monospace for
    labels, metadata, and anything "system-y".
 4. **Show the machine, hide the parts.** Terminals, diff views, task lists,
-   logs — but with the specifics blurred or `████`'d out.
+   logs, but with the specifics blurred or `████`'d out.
 5. **Slow, smooth motion.** Fades, typing, subtle reveals. Nothing bouncy.
 
 ## Palette (draft tokens)
@@ -46,17 +46,17 @@ border, white text.
 
 ## Signature components
 
-- **Hero terminal / agent panel** — a Codex-style task panel: prompt at the
+- **Hero terminal / agent panel**: a Codex-style task panel, with the prompt at the
   top, streamed "agent" output beneath, lines partly redacted. Types itself on
   load.
-- **Project card ("case file")** — dark panel, mono header (`case_03 · fintech`),
+- **Project card ("case file")**: dark panel, mono header (`case_03 · fintech`),
   blurred/schematic preview, then *Problem / Fix / Result* in three short lines.
   Hover reveals a cheeky footnote.
-- **Redaction bars** — `████` blocks over names, numbers and screenshots, with
+- **Redaction bars**: `████` blocks over names, numbers and screenshots, with
   a tooltip like "nice try".
-- **Diff block** — before/after in red/green-grey diff style for the
+- **Diff block**: before/after in red/green-grey diff style for the
   "result" stat (`- 3 days of admin` / `+ 4 minutes`).
-- **Section header** — mono index `01`, title, right-aligned mono meta.
+- **Section header**: mono index `01`, title, right-aligned mono meta.
 
 ## Keep from current site
 

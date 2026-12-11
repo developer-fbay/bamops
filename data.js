@@ -2,44 +2,53 @@
    Loaded as a plain script before either, so these top-level consts are visible to both. */
 
 /* ---------- case files ---------- */
-// No client names, URLs or screenshots in here. `client` is only the width of the
-// redaction bar in characters, so the real name never reaches the page source.
-// `main` is the one technology a case page names; everything else stays redacted.
-// TODO: confirm the `main` pick for each case (only The Brain and Room Booking are certain).
+// No client names, URLs or screenshots in here, and nothing that gives the client's trade away.
+// `client` says what kind of client it was, in a few vague words; never the name.
+// `app` is a one-line description of what was built, shown under the case name.
+// `tech` names only general technologies (languages, runtimes), never products such as Supabase
+// or Vue, so the stack stays vague. It is the pill on the home page and on the case page.
 // `flow` is the id of the workflow drawn on that case's page (see CASE_FLOWS below).
 const CASES = [
-  { slug: 'the-brain', name: 'The Brain', sector: 'finance · broker ops', note: 'one button. every lender.', tag: 'vue · supabase', sch: 'app', client: 11,
-    main: { name: 'supabase', icon: 'supabase' }, flow: 'application.submit',
-    problem: 'Every lender wanted applications their own way:  a broker portal here, an email with the attachments there. Brokers spent their days retyping the same deal.',
-    fix: 'Every application managed in one place. Press submit and it packages the deal the way each lender prefers, then sends it by API, portal or email.',
-    result: 'One button, every lender. Nobody retypes a deal any more.',
-    quip: 'It knows which lender wants a PDF. Nobody knows why.' },
-  { slug: 'comparison-engine', name: 'Comparison Engine', sector: 'fintech · lead gen', note: '95% right, 100% certain.', tag: '30+ sources', sch: 'form', client: 9,
-    main: { name: 'postgres', icon: 'postgres' }, flow: 'lender.match',
-    problem: 'Matching a business to the right funder meant hours of phone calls and a lot of gut feel.',
+  // TODO: real figures for the hours saved (front office and back office) when we have them.
+  { slug: 'the-brain', name: 'The Brain', app: 'intelligent matching tool for intermediaries', client: 'high-value B2B intermediary', note: 'one button. every partner.', tech: ['javascript', 'ai'], sch: 'app',
+    flow: 'application.submit',
+    problem: 'Every deal had to reach a different partner, in a different format, by hand. The front office retyped it. The back office checked the retyping.',
+    fix: 'An intelligent matching tool. It finds the right partners for each deal, packages it the way each one wants and sends it on.',
+    result: 'Hours of front-office and back-office work saved every week. Nobody retypes a deal any more.',
+    quip: 'It knows who wants a PDF. Nobody knows why.' },
+  { slug: 'comparison-engine', name: 'Comparison Engine', app: 'instant shortlist engine across 30+ sources', client: 'high-volume lead-generation platform', note: '95% right, 100% certain.', tech: ['python', 'apis'], sch: 'form',
+    flow: 'match.score',
+    problem: 'Matching each enquiry to the right provider meant hours of phone calls and a lot of gut feel.',
     fix: 'An engine that cross-checks 30+ sources and returns a shortlist in seconds.',
     result: '95% right, 100% certain.',
     quip: 'The other 5% are character-building.' },
-  { slug: 'partner-portal', name: 'Partner Portal', sector: 'b2b · introducers', note: 'CSV is an API.', tag: 'vue · supabase', sch: 'portal', client: 8,
-    main: { name: 'vue', icon: 'vue' }, flow: 'partner.payout',
+  { slug: 'partner-portal', name: 'Partner Portal', app: 'referrals and payouts all in one place', client: 'B2B referral network', note: 'CSV is an API.', tech: ['javascript', 'node.js'], sch: 'portal',
+    flow: 'partner.payout',
     problem: 'Referrals arrived by email, WhatsApp and occasionally carrier pigeon. Nobody knew who was owed what.',
     fix: 'A portal where partners submit, track and get paid without chasing anyone.',
     result: 'Fewer "just following up" emails. Possibly zero.',
     quip: 'CSV is an API. Everyone insisted.' },
+  { slug: 'gtm-engine', name: 'GTM Engine', app: 'end-to-end outbound engine, market to meeting', client: 'multi-brand B2B group', note: 'market to meeting, end to end.', tech: ['python', 'sql'], sch: 'grid',
+    flow: 'gtm.outbound',
+    problem: 'Sales were buying stale lead lists and emailing the void.',
+    fix: 'One engine, end to end: the whole market segmented, enriched, verified and contacted, all in-house.',
+    result: '5.6m companies. One laptop.',
+    quip: 'The laptop is fine, thank you for asking.' },
   // TODO: placeholder copy until the real A/B testing project details arrive.
-  { slug: 'ab-testing', name: 'A/B Testing', sector: 'growth · experimentation', note: 'B won. B usually wins.', tag: 'experiments', sch: 'ab', client: 10,
-    main: { name: 'typescript', icon: 'typescript' }, flow: 'experiment.run',
+  { slug: 'ab-testing', name: 'A/B Testing', app: 'experiment platform that calls the winner', client: 'growth-stage online business', note: 'B won. B usually wins.', tech: ['typescript', 'analytics'], sch: 'ab',
+    flow: 'experiment.run',
     problem: 'Decisions were made by whoever spoke loudest in the meeting.',
     fix: 'A testing setup that splits traffic, tracks what matters and calls a winner.',
     result: 'Opinions are now optional.',
     quip: 'Variant B. It\'s always variant B.' },
-  { slug: 'room-booking', name: 'Room Booking', sector: 'property · coworking', note: 'the 3pm slot is gone.', tag: 'n8n · calendar', sch: 'cal', client: 12,
-    main: { name: 'n8n', icon: 'n8n' }, flow: 'booking.ops',
+  { slug: 'room-booking', name: 'Room Booking', app: 'room booking, door access and invoicing in one flow', client: 'global coworking platform', note: 'the 3pm slot is gone.', tech: ['node.js', 'webhooks'], sch: 'cal',
+    flow: 'booking.ops',
     problem: 'Meeting rooms double-booked, invoices forgotten, doors locked on the wrong people.',
     fix: 'Booking, confirmations, door access and invoicing in one flow.',
     result: 'Nobody fights over the 3pm slot any more. It\'s just gone.',
     quip: 'It was gone before you read this.' },
 ];
+CASES.forEach((c) => { c.tag = c.tech.join(' · '); });
 
 /* ---------- workflows ---------- */
 const IC = {
@@ -58,20 +67,28 @@ const IC = {
 const FLOWS = [
   { id: 'enquiry.intake', nodes: [
       { id: 'hook', c: 0, r: 0, k: 'trigger', nm: 'Enquiry', sb: 'webhook' },
-      { id: 'enrich', c: 1, r: 0, k: 'http', nm: 'Enrich', sb: 'companies house' },
+      { id: 'enrich', c: 1, r: 0, k: 'http', nm: 'Enrich', sb: 'company data' },
       { id: 'classify', c: 2, r: 0, k: 'ai', nm: 'Classify', sb: 'model' },
       { id: 'gate', c: 3, r: 0, k: 'branch', nm: 'Qualified', sb: 'if' },
-      { id: 'brain', c: 4, r: -.62, k: 'db', nm: 'Brain', sb: 'supabase' },
+      { id: 'pipeline', c: 4, r: -.62, k: 'db', nm: 'Pipeline', sb: 'crm' },
       { id: 'nurture', c: 4, r: .62, k: 'mail', nm: 'Nurture', sb: 'sequence' },
-    ], edges: [['hook', 'enrich'], ['enrich', 'classify'], ['classify', 'gate'], ['gate', 'brain', 'true'], ['gate', 'nurture', 'false']] },
-  { id: 'lender.match', nodes: [
-      { id: 'app', c: 0, r: 0, k: 'trigger', nm: 'Application', sb: 'brain' },
-      { id: 'criteria', c: 1, r: 0, k: 'code', nm: 'Criteria', sb: 'rules' },
+    ], edges: [['hook', 'enrich'], ['enrich', 'classify'], ['classify', 'gate'], ['gate', 'pipeline', 'true'], ['gate', 'nurture', 'false']] },
+  { id: 'match.score', nodes: [
+      { id: 'input', c: 0, r: 0, k: 'trigger', nm: 'Input', sb: 'trigger' },
+      { id: 'rules', c: 1, r: 0, k: 'code', nm: 'Rules', sb: 'filter' },
       { id: 'score', c: 2, r: 0, k: 'ai', nm: 'Score', sb: 'model' },
-      { id: 'cut', c: 3, r: 0, k: 'branch', nm: 'Shortlist', sb: 'top 5' },
-      { id: 'pack', c: 4, r: -.62, k: 'doc', nm: 'Lender pack', sb: 'pdf' },
-      { id: 'log', c: 4, r: .62, k: 'bell', nm: 'Reason', sb: 'log' },
-    ], edges: [['app', 'criteria'], ['criteria', 'score'], ['score', 'cut'], ['cut', 'pack', 'true'], ['cut', 'log', 'false']] },
+      { id: 'rank', c: 3, r: 0, k: 'branch', nm: 'Rank', sb: 'if' },
+      { id: 'result', c: 4, r: -.62, k: 'http', nm: 'Result', sb: 'output' },
+      { id: 'log', c: 4, r: .62, k: 'bell', nm: 'Log', sb: 'reason' },
+    ], edges: [['input', 'rules'], ['rules', 'score'], ['score', 'rank'], ['rank', 'result', 'true'], ['rank', 'log', 'false']] },
+  { id: 'gtm.outbound', nodes: [
+      { id: 'cron', c: 0, r: 0, k: 'timer', nm: 'Schedule', sb: 'cron' },
+      { id: 'segment', c: 1, r: 0, k: 'db', nm: 'Segment', sb: '5.6m' },
+      { id: 'enrich', c: 2, r: 0, k: 'http', nm: 'Waterfall', sb: 'enrich' },
+      { id: 'verify', c: 3, r: 0, k: 'branch', nm: 'Verify', sb: 'email' },
+      { id: 'send', c: 4, r: -.62, k: 'mail', nm: 'Send', sb: 'sequence' },
+      { id: 'suppress', c: 4, r: .62, k: 'db', nm: 'Suppress', sb: 'list' },
+    ], edges: [['cron', 'segment'], ['segment', 'enrich'], ['enrich', 'verify'], ['verify', 'send', 'true'], ['verify', 'suppress', 'false']] },
   { id: 'booking.ops', nodes: [
       { id: 'bk', c: 0, r: 0, k: 'trigger', nm: 'Booking', sb: 'webhook' },
       { id: 'avail', c: 1, r: 0, k: 'code', nm: 'Availability', sb: 'rooms' },
@@ -95,19 +112,20 @@ const QUIPS = {
   _: ['nobody was paged', 'no standups were held', 'not a single ticket', 'no one had to be told', 'mildly pleased'],
 };
 
-// One workflow per case, drawn on that case's own page. Three reuse the flows above;
-// the Partner Portal and A/B Testing ones are new, and are not shown on the home page.
-// TODO: placeholder steps for those two until the real projects are described.
+// One workflow per case, drawn on that case's own page. Four reuse the flows above (one of
+// them, enquiry.intake, belongs to no case); The Brain, Partner Portal and A/B Testing ones
+// are new, and are not shown on the home page.
+// TODO: placeholder steps for Partner Portal and A/B Testing until the real projects are described.
 const CASE_FLOWS = [
   ...FLOWS.filter((f) => f.id !== 'friday.deploy'),
   { id: 'application.submit', nodes: [
       { id: 'submit', c: 0, r: 0, k: 'trigger', nm: 'Submit', sb: 'one button' },
-      { id: 'rules', c: 1, r: 0, k: 'code', nm: 'Lender rules', sb: 'per lender' },
+      { id: 'match', c: 1, r: 0, k: 'ai', nm: 'Match', sb: 'per partner' },
       { id: 'pack', c: 2, r: 0, k: 'doc', nm: 'Package', sb: 'their format' },
       { id: 'route', c: 3, r: 0, k: 'branch', nm: 'Channel', sb: 'if' },
-      { id: 'api', c: 4, r: -.62, k: 'http', nm: 'Lender API', sb: 'direct' },
+      { id: 'api', c: 4, r: -.62, k: 'http', nm: 'Partner API', sb: 'direct' },
       { id: 'send', c: 4, r: .62, k: 'mail', nm: 'Portal / email', sb: 'auto-filled' },
-    ], edges: [['submit', 'rules'], ['rules', 'pack'], ['pack', 'route'], ['route', 'api', 'api'], ['route', 'send', 'no api']] },
+    ], edges: [['submit', 'match'], ['match', 'pack'], ['pack', 'route'], ['route', 'api', 'api'], ['route', 'send', 'no api']] },
   { id: 'partner.payout', nodes: [
       { id: 'ref', c: 0, r: 0, k: 'trigger', nm: 'Referral', sb: 'portal' },
       { id: 'dedupe', c: 1, r: 0, k: 'code', nm: 'Dedupe', sb: 'rules' },

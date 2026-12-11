@@ -1,4 +1,4 @@
-# Bamops — Project Brief
+# Bamops: Project Brief
 
 ## What Bamops is
 
@@ -8,7 +8,7 @@ Now we're offering that same team to other businesses.
 
 ## What the site has to do
 
-1. **Tease, don't tell.** Show that we've built real, serious things — without
+1. **Tease, don't tell.** Show that we've built real, serious things, without
    handing over screenshots, URLs, architecture or "how it works". Blurred,
    redacted, schematic. Enough to make people curious, not enough to copy.
 2. **Sell the problem, not the product.** Every project gets a short write-up:
@@ -24,12 +24,12 @@ Now we're offering that same team to other businesses.
 - Founders / ops leads at SMEs drowning in spreadsheets, manual admin, and
   duct-taped SaaS.
 - Businesses that tried an agency once and got a pretty site that did nothing.
-- Non-technical decision makers — they need to understand the *problem solved*
+- Non-technical decision makers: they need to understand the *problem solved*
   in one read.
 
 ## Design direction
 
-CEO's ask: **look similar to Codex** — black and grey, monochrome, developer
+CEO's ask: **look similar to Codex**: black and grey, monochrome, developer
 -flavoured, very clean. See `design.md`.
 
 ## What changes from the current `index.html`
@@ -40,9 +40,9 @@ animated automation flows) but it was written as an internal showcase:
 | Current | Needed |
 | --- | --- |
 | Orange accent, slight warm tone | Pure black / grey monochrome, Codex feel |
-| Project rows link straight to live products and show hostnames | No live links, no hostnames — redacted teasers |
+| Project rows link straight to live products and show hostnames | No live links, no hostnames: redacted teasers |
 | One-line notes per system | Short "problem → fix → result" write-ups |
-| "We build what the firm runs on" | "We build what *your* firm will run on" — external pitch |
+| "We build what the firm runs on" | "We build what *your* firm will run on" (external pitch) |
 | No services section | Clear "what we do / how we work" |
 | Contact is just an email | Contact as the main CTA, repeated through the page |
 
@@ -51,7 +51,7 @@ animated automation flows) but it was written as an internal showcase:
 - CMS / blog
 - Pricing page
 - Client logins
-- Multi-page routing — stays a single static page unless we outgrow it
+- Multi-page routing: stays a single static page unless we outgrow it
 
 ## Open questions
 
@@ -60,4 +60,4 @@ animated automation flows) but it was written as an internal showcase:
       anonymous ("a UK lender", "a coworking space")?
 - [ ] Which projects are OK to mention at all? (see `content.md`)
 - [ ] Do we keep the terminal mode easter egg? (Recommended: yes.)
-- [ ] Who signs off copy — CEO, or us?
+- [ ] Who signs off copy: CEO, or us?

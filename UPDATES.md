@@ -1,4 +1,4 @@
-# Bamops site — updates
+# Bamops site: updates
 
 Everything that has changed on the site so far, oldest first. Work lives on the `Jesse` branch.
 
@@ -59,7 +59,7 @@ Everything that has changed on the site so far, oldest first. Work lives on the 
 
 ### Hero and tech stack
 - New hero layout: the headline and copy on the left, with two buttons, **Start a conversation** (to contact) and **Case files**.
-- Added a blueprint-style drawing of the logo on the right, labelled "stem · load-bearing", "bowl · holds", "the code that powers it" and "Fig. 01 — so far, it has held."
+- Added a blueprint-style drawing of the logo on the right, labelled "stem · load-bearing", "bowl · holds", "the code that powers it" and "Fig. 01 · so far, it has held." (now with a dot instead of a dash)
 - The tech stack is now a scrolling logo carousel with an icon for each tool (icons in `assets/tech/`, duct tape included). The list is duplicated so it loops without a gap. Screen readers only hear it once, and the terminal still lists the stack correctly.
 
 ### Mobile fixes
@@ -102,6 +102,29 @@ Everything that has changed on the site so far, oldest first. Work lives on the 
 
 ### Team notes no longer public
 - The site deploys straight from the repo, so `UPDATES.md`, `planning/` and other repo files could be opened on the live site. A small Cloudflare function (`functions/_middleware.js`) now returns "Not found" for them. The pages, case files and images are unchanged.
+
+---
+
+## 9 Dec 2026
+
+### Alex's feedback: boutique product studio
+- No more "the firm" anywhere. The line under the headline now opens with "We are a boutique product studio." The footer and share text say "We build what businesses run on. So far, it has held."
+- The small label above the headline is now "Technology · Automation · AI · Product". It always stays on one line: on narrow screens it gets a little smaller instead of wrapping.
+- Case files are vaguer. Nothing mentions lenders, brokers or funders any more. The Brain is now described as an intelligent matching tool that saves front-office and back-office hours. Real figures for those hours still to come.
+- Each case now shows "client:" and what kind of client it was, in place of the sector:
+  - The Brain: high-value B2B intermediary
+  - Comparison Engine: high-volume lead-generation platform
+  - Partner Portal: B2B referral network
+  - GTM Engine: multi-brand B2B group
+  - A/B Testing: growth-stage online business
+  - Room Booking: global coworking platform
+- Under each case name, in the list and the menu, a one-line description of what was built (for example "referrals and payouts all in one place"). The client description sits on the case card and the case page.
+- The client's name is still never shown. The black bar on the case pages has gone; the "Client" box shows the description instead.
+- **GTM Engine is back** as case 04, with its own page (`/case/gtm-engine`) and workflow: "5.6m companies. One laptop." There are now six case files.
+- The tech pills on the case files (home page and case pages) name general technologies only, never products like Supabase or Vue, and each case has its own pair (for example "javascript · ai", "python · apis", "node.js · webhooks"). On a case page the "Main tech" box is now "Tech" and shows both.
+- Automation is vaguer too: `lender.match` is now `match.score`, with plain steps (Input, Rules, Score, Rank, then Result or Log) and no lender pack. No step names a data source or a project. The GTM workflow is back on the home page, which makes "four of them real" true again.
+- The link preview text for The Brain was out of date; every case page's preview text now matches its write-up.
+- No em dashes left anywhere on the site. Case page titles read "The Brain | BAMOPS case file", the drawing's caption is "FIG. 01 · SO FAR, IT HAS HELD.", the chat window's title bar says "bamops · team chat", and the hidden terminal and console lines use a dot, colon or full stop instead.
 
 ---
 

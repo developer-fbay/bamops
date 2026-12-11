@@ -17,7 +17,7 @@
     { id: 'automation', name: 'Automation', note: 'the boring bits, gone' },
     { id: 'ai', name: 'AI & agents', note: 'the actually useful kind' },
     { id: 'web', name: 'Web apps', note: 'front to back' },
-    { id: 'internal', name: 'Internal tools', note: 'what the firm runs on' },
+    { id: 'internal', name: 'Internal tools', note: 'what your team runs on' },
     { id: 'integrations', name: 'Integrations', note: 'make A talk to B' },
     { id: 'data', name: 'Data & dashboards', note: 'numbers, finally honest' },
     { id: 'ab', name: 'A/B testing', note: 'B, probably' },
@@ -32,7 +32,7 @@
 
   const AV = '<span class="ai-av" aria-hidden="true"><img src="/assets/bamops-mark-for-dark-bg.svg" alt="" width="13" height="17"></span>';
 
-  mount.innerHTML = `<div class="case-top"><i></i><i></i><i></i><span>bamops — team chat</span><span>humans online</span></div>
+  mount.innerHTML = `<div class="case-top"><i></i><i></i><i></i><span>bamops · team chat</span><span>humans online</span></div>
   <div class="ai-thread" role="log" aria-live="polite">
     <div class="ai-msg">${AV}<p>${greeting}</p></div>
   </div>

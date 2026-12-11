@@ -40,6 +40,14 @@ const SCH = {
     <rect class="sch" x="32" y="88" width="60" height="16" rx="8"/><rect class="sch-a" x="176" y="88" width="60" height="16" rx="8"/>
     <rect class="sch-f" x="20" y="132" width="110" height="10" rx="3"/><rect class="sch-a" x="20" y="150" width="190" height="10" rx="3"/>
     <path class="sch" d="M20 168h272"/>`,
+  grid: `<rect class="sch" x="8" y="8" width="296" height="172" rx="7"/><path class="sch" d="M92 8v172"/>
+    <rect class="sch-f" x="18" y="20" width="36" height="7" rx="3"/>
+    <rect class="sch" x="18" y="36" width="30" height="12" rx="6"/><rect class="sch-a" x="52" y="36" width="24" height="12" rx="6"/>
+    <rect class="sch" x="18" y="54" width="26" height="12" rx="6"/><rect class="sch" x="48" y="54" width="30" height="12" rx="6"/>
+    <rect class="sch-f" x="18" y="80" width="56" height="7" rx="3"/><rect class="sch" x="18" y="94" width="60" height="14" rx="4"/>
+    <rect class="sch-f" x="18" y="122" width="40" height="7" rx="3"/><rect class="sch" x="18" y="136" width="60" height="14" rx="4"/>
+    <path class="sch" d="M92 34h212M92 58h212M92 82h212M92 106h212M92 130h212M92 154h212M140 8v172M188 8v172M236 8v172M272 8v172"/>
+    ${[46, 70, 94, 118, 142, 166].map((y, i) => `<rect class="sch-f" x="102" y="${y - 4}" width="28" height="6" rx="3"/><rect class="${i % 3 === 1 ? 'sch-a' : 'sch-f'}" x="150" y="${y - 4}" width="24" height="6" rx="3"/><rect class="sch-f" x="198" y="${y - 4}" width="20" height="6" rx="3"/><rect class="sch-f" x="246" y="${y - 4}" width="16" height="6" rx="3"/>`).join('')}`,
   cal: `<rect class="sch" x="8" y="8" width="296" height="172" rx="7"/><path class="sch" d="M8 36h296"/>
     <rect class="sch-f" x="18" y="18" width="52" height="7" rx="3"/><rect class="sch-f" x="258" y="17" width="34" height="9" rx="4"/>
     <path class="sch" d="M50 36v144M92 36v144M134 36v144M176 36v144M218 36v144M260 36v144M8 72h296M8 108h296M8 144h296"/>
@@ -51,12 +59,10 @@ const SCH = {
 };
 
 const caseNo = (i) => `case_${String(i + 1).padStart(2, '0')}`;
-const redact = (len, label) =>
-  `<span class="redact" role="img" aria-label="${label}" style="width:${len}ch"></span>`;
 
 const CHEV = '<svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>';
 
-const writeup = (c) => `<p class="client">client: ${redact(c.client, 'Client name redacted')}</p>
+const writeup = (c) => `<p class="client">client: ${c.client}</p>
   <dl>
     <div><dt>Problem</dt><dd>${c.problem}</dd></div>
     <div><dt>Fix</dt><dd>${c.fix}</dd></div>
@@ -64,7 +70,7 @@ const writeup = (c) => `<p class="client">client: ${redact(c.client, 'Client nam
   </dl>
   <p class="quip">${c.quip}</p>`;
 
-const card = (c, i) => `<div class="case-top"><i></i><i></i><i></i><span>${caseNo(i)}</span><span>${c.sector}</span></div>
+const card = (c, i) => `<div class="case-top"><i></i><i></i><i></i><span>${caseNo(i)}</span><span>${c.note}</span></div>
   <div class="case-prev"><svg viewBox="0 0 312 188">${SCH[c.sch]}</svg><span class="stamp">redacted</span></div>
   <div class="case-body"><h3>${c.name}</h3>${writeup(c)}<div class="case-foot"><span class="tag">${c.tag}</span></div></div>`;
 
@@ -74,7 +80,7 @@ $('#case-count').textContent = String(CASES.length).padStart(2, '0');
 $('#sys-list').innerHTML = CASES.map((c, i) => `<li>
   <a class="row" href="/case/${c.slug}" data-i="${i}">
     <span class="i">${String(i + 1).padStart(2, '0')}</span>
-    <span class="t"><b>${c.name}</b><span>${c.sector} — ${c.note}</span></span>
+    <span class="t"><b>${c.name}</b><span>${c.app}</span></span>
     <span class="r"><span class="tag">${c.tag}</span>${CHEV}</span>
   </a>
   <div class="wu">
@@ -111,7 +117,7 @@ const NARROW = matchMedia('(max-width:980px)');
 $('#menu-count').textContent = String(CASES.length).padStart(2, '0');
 $('#menu-list').innerHTML = CASES.map((c, i) => `<li><a href="/case/${c.slug}" data-i="${i}">
   <span class="i">${String(i + 1).padStart(2, '0')}</span>
-  <span><b>${c.name}</b><small>${c.sector}</small></span>
+  <span><b>${c.name}</b><small>${c.app}</small></span>
 </a></li>`).join('');
 
 let menuOn = false;
@@ -496,15 +502,15 @@ function cmdHelp() {
 
 function cmdCases() {
   const nameW = Math.max(...CASES.map((c) => c.name.length));
-  const secW = Math.max(...CASES.map((c) => c.sector.length));
+  const cliW = Math.max(...CASES.map((c) => c.client.length));
   const stacked = window.innerWidth < 760;
   CASES.forEach((c, i) => {
     const n = String(i + 1).padStart(2, '0');
     if (stacked) {
       write(`<em>${n}</em>  ${esc(c.name)}`);
-      write(`    <i>${esc(c.sector)}</i>`);
+      write(`    <i>${esc(c.client)}</i>`);
     } else {
-      write(`<em>${n}</em>  ${esc(c.name.padEnd(nameW))}  <i>${esc(c.sector.padEnd(secW))}</i>`);
+      write(`<em>${n}</em>  ${esc(c.name.padEnd(nameW))}  <i>${esc(c.client.padEnd(cliW))}</i>`);
     }
   });
   write('');
@@ -513,17 +519,18 @@ function cmdCases() {
 }
 
 function cmdOpen(arg) {
-  const c = byIndexOrName(CASES, arg, 'name', 'sector');
+  const c = byIndexOrName(CASES, arg, 'name', 'client');
   if (!c) { write(`  <i>${arg ? esc(arg) + ': no such case.' : 'open what? try <em>cases</em>.'}</i>`); return; }
   const w = termCols() - 12;
   const para = (label, text) => wrapText(text, w).forEach((t, k) =>
     write(`  <i>${(k ? '' : label).padEnd(9)}</i> ${esc(t)}`));
-  write(`  <b>${esc(c.name)}</b> <i>· ${esc(c.sector)}</i>`);
+  write(`  <b>${esc(c.name)}</b> <i>· ${esc(c.note)}</i>`);
   write('');
+  para('client', c.client);
   para('problem', c.problem);
   para('fix', c.fix);
   para('result', c.result);
-  write(`  <i>${'client'.padEnd(9)}</i> <i>████████████ · nice try.</i>`);
+  write(`  <i>${'name'.padEnd(9)}</i> <i>████████████ · nice try.</i>`);
   write(`  <i>${'link'.padEnd(9)}</i> <i>also redacted. ask nicely: <em>contact</em></i>`);
   write('');
 }
@@ -578,7 +585,7 @@ function cmdRun(arg) {
 const stackItems = () => [...document.querySelectorAll('.stack-set:not(.stack-copy) li')].map((s) => s.textContent.trim());
 
 function cmdAbout() {
-  write(`<b>BAMOPS</b> <i>— ${esc($('.hero .lbl').textContent.toLowerCase())}</i>`);
+  write(`<b>BAMOPS</b> <i>· ${esc($('.hero .lbl').textContent.toLowerCase())}</i>`);
   write(esc($('.hero p:last-of-type').textContent));
   write('');
   write(`  <i>where  </i>${esc($('footer > span').textContent)}`);
@@ -598,7 +605,7 @@ function cmdStack() {
 
 function cmdContact() {
   write(esc($('.contact p').textContent));
-  write('<i>use the form — it drops into the Bamops team chat</i>');
+  write('<i>use the form: it drops into the Bamops team chat</i>');
   write('');
 }
 
@@ -607,7 +614,7 @@ function cmdContact() {
 // from the data the page itself renders from, so the two modes cannot drift apart.
 
 // A line is a list of [text, class, href] segments, so it can be coloured and still typed
-// character by character — typing raw HTML would put the tags on screen.
+// character by character; typing raw HTML would put the tags on screen.
 const FR = 'fr', KEY = 'em', HI = 'b', MUT = 'i';
 // Characters per second. The frame snaps in, the dump is brisk the way a real one is, and a
 // typed command is human-paced because a human is meant to have typed it.
@@ -639,7 +646,7 @@ function termCols() {
   const inner = termOut.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   const cols = Math.max(34, Math.min(74, Math.floor(inner / ch)));
   // Hand the measure to the layout so the centred block is exactly as wide as the text, and
-  // fixed from the start — sizing it to its content would slide it about as lines arrive.
+  // fixed from the start; sizing it to its content would slide it about as lines arrive.
   // In pixels off the advance measured above, not in ch: ch rounds a shade under the real
   // cell, and over 74 of them a full-width line loses its last character to a wrap.
   termEl.style.setProperty('--doc-w', (cols * ch + 1) + 'px');
@@ -726,7 +733,7 @@ function buildDoc() {
     } else {
       row(...head, [spread(7 + c.name.length, c.tag.length), ''], [c.tag, MUT]);
     }
-    row(['       ' + c.sector, MUT]);
+    indent('       ', 'client: ' + c.client, MUT, W - 7);
     indent('       ', c.result, '', W - 7);
     gap();
   });
@@ -753,7 +760,7 @@ function buildDoc() {
   gap();
   indent('  ', $('.contact p').textContent, HI, W - 2);
   gap();
-  indent('  ', 'use the form — Bamops team chat', MUT, W - 2);
+  indent('  ', 'use the form: Bamops team chat', MUT, W - 2);
   gap();
   gap();
 
@@ -776,7 +783,7 @@ function buildDoc() {
   // Soft wrapping would restart this at column zero and lose the indent, so it is split by
   // hand once the aside no longer fits beside it.
   const keys = ['open 1', 'run 1', 'replay', 'help', 'exit'];
-  const aside = '— or just read.';
+  const aside = 'or just read.';
   const hint = [['  ', '']];
   keys.forEach((k, j) => { if (j) hint.push([' · ', FR]); hint.push([k, KEY]); });
   const used = 2 + keys.join(' · ').length;
@@ -944,7 +951,7 @@ termEl.addEventListener('click', (e) => {
 /* ---------- chrome ---------- */
 const TITLE = document.title;
 document.addEventListener('visibilitychange', () => {
-  document.title = document.hidden ? 'BAMOPS — take your time' : TITLE;
+  document.title = document.hidden ? 'BAMOPS · take your time' : TITLE;
 });
 
 const ACC = getComputedStyle(document.documentElement).getPropertyValue('--acc').trim();
@@ -952,7 +959,7 @@ console.log('%cBAMOPS', `font:600 26px/1.4 system-ui;color:${ACC}`);
 console.log('%cYou opened the console. Nosy. We approve.', 'color:#9b9da2;font:13px/1.6 ui-monospace,monospace');
 console.log('%cNo framework, no build step. Terribly sorry about the JavaScript.', 'color:#64666c;font:13px/1.6 ui-monospace,monospace');
 console.log('%cSince you\'re here: type %cterminal()%c and press enter.', 'color:#9b9da2;font:13px/1.6 ui-monospace,monospace', `color:${ACC};font:13px/1.6 ui-monospace,monospace;background:#222;padding:1px 5px;border-radius:3px`, 'color:#9b9da2;font:13px/1.6 ui-monospace,monospace');
-console.log('%ccontact@bamops.co.uk — do mention you looked.', 'color:#9b9da2;font:13px/1.6 ui-monospace,monospace');
+console.log('%ccontact@bamops.co.uk. Do mention you looked.', 'color:#9b9da2;font:13px/1.6 ui-monospace,monospace');
 
 if (MOTION) {
   document.querySelectorAll('.rv').forEach((el) => {

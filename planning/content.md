@@ -1,16 +1,16 @@
-# Content — structure & draft copy
+# Content: structure & draft copy
 
 All copy below is **draft**. Tone: dry, confident, slightly smug. Short
 sentences. No buzzword soup. If a line could appear on any agency site, cut it.
 
 ## Page structure
 
-1. **Hero** — who we are, cheeky one-liner, CTA
-2. **Case files** — teased projects with problem / fix / result
-3. **What we do** — services, in plain English
-4. **How we work** — short process, sets expectations
-5. **Automation** — the existing animated flow canvas, recoloured
-6. **Contact** — the big ask
+1. **Hero**: who we are, cheeky one-liner, CTA
+2. **Case files**: teased projects with problem / fix / result
+3. **What we do**: services, in plain English
+4. **How we work**: short process, sets expectations
+5. **Automation**: the existing animated flow canvas, recoloured
+6. **Contact**: the big ask
 7. **Footer**
 
 ---
@@ -33,9 +33,9 @@ Intro line: "We can't show you everything. NDAs, mostly. Also pride."
 
 Each card: codename, sector tag, redacted preview, Problem / Fix / Result,
 cheeky footnote. **No URLs, hostnames, client names or screenshots** (pending
-sign-off — see open questions in `brief.md`).
+sign-off; see open questions in `brief.md`).
 
-### case_01 — "The Brain"
+### case_01: "The Brain"
 - Sector: finance · broker ops
 - What it is: lets a broker send applications to lenders through their APIs,
   broker portals or email, all managed in one place. One submit button
@@ -48,7 +48,7 @@ sign-off — see open questions in `brief.md`).
 - Result: One button, every lender. Nobody retypes a deal any more.
 - Footnote: "It knows which lender wants a PDF. Nobody knows why."
 
-### case_02 — "Comparison engine"
+### case_02: "Comparison engine"
 - Sector: fintech · lead gen
 - Problem: Matching a business to the right funder meant hours of phone calls
   and gut feel.
@@ -57,15 +57,15 @@ sign-off — see open questions in `brief.md`).
 - Result: 95% right, 100% certain.
 - Footnote: "The other 5% are character-building."
 
-### case_03 — "Partner portal"
+### case_03: "Partner portal"
 - Sector: B2B · introducers
 - Problem: Partners sent referrals by email, WhatsApp, and occasionally
   carrier pigeon. Nobody knew who was owed what.
-- Fix: A portal where partners submit, track and get paid — no chasing.
+- Fix: A portal where partners submit, track and get paid, no chasing.
 - Result: Fewer "just following up" emails. Possibly zero.
 - Footnote: "CSV is an API. Everyone insisted."
 
-### case_04 — "A/B Testing" (PLACEHOLDER — real details to come from Jesse)
+### case_04: "A/B Testing" (PLACEHOLDER: real details to come from Jesse)
 - Sector: growth · experimentation
 - Problem: Decisions were made by whoever spoke loudest in the meeting.
 - Fix: A testing setup that splits traffic, tracks what matters and calls a
@@ -76,7 +76,7 @@ sign-off — see open questions in `brief.md`).
 > The GTM / go-to-market project was removed (and its `gtm.outbound`
 > automation demo with it).
 
-### case_05 — "Room booking"
+### case_05: "Room booking"
 - Sector: property · coworking
 - Problem: Meeting rooms double-booked, invoices forgotten, doors locked on
   the wrong people.
@@ -85,21 +85,21 @@ sign-off — see open questions in `brief.md`).
 - Footnote: "It was gone before you read this."
 
 > TODO: confirm which of these we can include, and whether we want 1–2 more
-> (AI/LLM projects would be strong — hero stack already mentions OpenAI,
+> (AI/LLM projects would be strong: hero stack already mentions OpenAI,
 > LangChain, Hugging Face).
 
 ## 3. What we do
 
-- **Internal tools** — the CRM you actually wanted, not the one you settled for.
-- **Automation** — if someone copies and pastes it more than twice a week,
+- **Internal tools**: the CRM you actually wanted, not the one you settled for.
+- **Automation**: if someone copies and pastes it more than twice a week,
   it's ours.
-- **AI that does a job** — not a chatbot that says "great question".
-- **Data & integrations** — your systems, finally on speaking terms.
+- **AI that does a job**: not a chatbot that says "great question".
+- **Data & integrations**: your systems, finally on speaking terms.
 
 ## 4. How we work
 
 1. **Tell us what hurts.** A call, no slide deck.
-2. **We poke at it.** Short discovery, honest answer — including "you don't
+2. **We poke at it.** Short discovery, honest answer, including "you don't
    need us".
 3. **We ship.** Small, working pieces. Early. Often.
 4. **It holds.** We stick around. We've had practice.
@@ -107,8 +107,8 @@ sign-off — see open questions in `brief.md`).
 ## 5. Automation
 
 Keep the existing flows (`enquiry.intake`, `lender.match`, `booking.ops`,
-`friday.deploy`). Recolour to monochrome. `friday.deploy` stays
-— it's the best joke on the site.
+`friday.deploy`). Recolour to monochrome. `friday.deploy` stays:
+it's the best joke on the site.
 
 ## 6. Contact
 

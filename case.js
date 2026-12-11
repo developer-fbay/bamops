@@ -21,7 +21,7 @@
   $('#menu-count').textContent = pad(CASES.length);
   $('#menu-list').innerHTML = CASES.map((x, n) => `<li><a href="${caseUrl(x)}"${n === i && !missing ? ' aria-current="page"' : ''}>
     <span class="i">${pad(n + 1)}</span>
-    <span><b>${x.name}</b><small>${x.sector}</small></span>
+    <span><b>${x.name}</b><small>${x.app}</small></span>
   </a></li>`).join('');
   function setMenu(on) {
     menuOn = on;
@@ -36,7 +36,7 @@
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuOn) { setMenu(false); menuBtn.focus(); } });
 
   /* ---------- page copy ---------- */
-  const title = `${c.name} — BAMOPS case file`;
+  const title = `${c.name} | BAMOPS case file`;
   const desc = `${c.name}: ${c.problem} ${c.result}`;
   document.title = title;
   $('#meta-desc').setAttribute('content', desc);
@@ -44,14 +44,13 @@
   $('#og-desc').setAttribute('content', desc);
 
   $('#cv-count').textContent = `${pad(i + 1)} / ${pad(CASES.length)}`;
-  $('#cv-lbl').textContent = `case_${pad(i + 1)} · ${c.sector}`;
+  $('#cv-lbl').textContent = `case_${pad(i + 1)} · ${c.client}`;
   $('#cv-name').textContent = c.name;
   $('#cv-note').textContent = c.note;
-  $('#cv-sector').textContent = c.sector;
+  $('#cv-client').textContent = c.client;
 
   const redact = (ch) => `<span class="redact" style="width:${ch}ch"></span>`;
-  $('#cv-client').style.width = c.client + 'ch';
-  $('#cv-tech').innerHTML = `<i class="ic" style="--i:url(assets/tech/${c.main.icon}.svg)"></i><span>${c.main.name}</span>`;
+  $('#cv-tech').innerHTML = c.tech.map((t) => `<span class="cv-tech">${t}</span>`).join('');
   $('#cv-rest').innerHTML = [6, 9, 5].map(redact).join('');
 
   $('#cv-problem').textContent = c.problem;
@@ -65,7 +64,7 @@
   const pager = (el, x, n, dir) => {
     el.href = caseUrl(x);
     el.innerHTML = `<span class="lbl">${dir === 'prev' ? '← previous' : 'next'} · ${pad(n + 1)}${dir === 'next' ? ' →' : ''}</span>
-      <b>${x.name}</b><small>${x.sector}</small>`;
+      <b>${x.name}</b><small>${x.client}</small>`;
   };
   pager($('#cv-prev'), prev, (i + CASES.length - 1) % CASES.length, 'prev');
   pager($('#cv-next'), next, (i + 1) % CASES.length, 'next');
