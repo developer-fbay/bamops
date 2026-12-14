@@ -78,9 +78,9 @@ const FLOWS = [
       { id: 'rules', c: 1, r: 0, k: 'code', nm: 'Rules', sb: 'filter' },
       { id: 'score', c: 2, r: 0, k: 'ai', nm: 'Score', sb: 'model' },
       { id: 'rank', c: 3, r: 0, k: 'branch', nm: 'Rank', sb: 'if' },
-      { id: 'result', c: 4, r: -.62, k: 'http', nm: 'Result', sb: 'output' },
+      { id: 'matched', c: 4, r: -.62, k: 'http', nm: 'Matched', sb: 'output' },
       { id: 'log', c: 4, r: .62, k: 'bell', nm: 'Log', sb: 'reason' },
-    ], edges: [['input', 'rules'], ['rules', 'score'], ['score', 'rank'], ['rank', 'result', 'true'], ['rank', 'log', 'false']] },
+    ], edges: [['input', 'rules'], ['rules', 'score'], ['score', 'rank'], ['rank', 'matched', 'true'], ['rank', 'log', 'false']] },
   { id: 'gtm.outbound', nodes: [
       { id: 'cron', c: 0, r: 0, k: 'timer', nm: 'Schedule', sb: 'cron' },
       { id: 'segment', c: 1, r: 0, k: 'db', nm: 'Segment', sb: '5.6m' },

@@ -122,7 +122,7 @@ Everything that has changed on the site so far, oldest first. Work lives on the 
 - The client's name is still never shown. The black bar on the case pages has gone; the "Client" box shows the description instead.
 - **GTM Engine is back** as case 04, with its own page (`/case/gtm-engine`) and workflow: "5.6m companies. One laptop." There are now six case files.
 - The tech pills on the case files (home page and case pages) name general technologies only, never products like Supabase or Vue, and each case has its own pair (for example "javascript · ai", "python · apis", "node.js · webhooks"). On a case page the "Main tech" box is now "Tech" and shows both.
-- Automation is vaguer too: `lender.match` is now `match.score`, with plain steps (Input, Rules, Score, Rank, then Result or Log) and no lender pack. No step names a data source or a project. The GTM workflow is back on the home page, which makes "four of them real" true again.
+- Automation is vaguer too: `lender.match` is now `match.score`, with plain steps (Input, Rules, Score, Rank, then Matched or Log) and no lender pack. No step names a data source or a project. The GTM workflow is back on the home page, which makes "four of them real" true again.
 - The link preview text for The Brain was out of date; every case page's preview text now matches its write-up.
 - No em dashes left anywhere on the site. Case page titles read "The Brain | BAMOPS case file", the drawing's caption is "FIG. 01 · SO FAR, IT HAS HELD.", the chat window's title bar says "bamops · team chat", and the hidden terminal and console lines use a dot, colon or full stop instead.
 
