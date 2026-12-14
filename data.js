@@ -41,7 +41,7 @@ const CASES = [
     fix: 'A testing setup that splits traffic, tracks what matters and calls a winner.',
     result: 'Opinions are now optional.',
     quip: 'Variant B. It\'s always variant B.' },
-  { slug: 'room-booking', name: 'Room Booking', app: 'room booking, door access and invoicing in one flow', client: 'global coworking platform', note: 'the 3pm slot is gone.', tech: ['node.js', 'webhooks'], sch: 'cal',
+  { slug: 'room-booking', name: 'Room Booking', app: 'bookings, access and invoicing in one flow', client: 'global coworking platform', note: 'the 3pm slot is gone.', tech: ['node.js', 'webhooks'], sch: 'cal',
     flow: 'booking.ops',
     problem: 'Meeting rooms double-booked, invoices forgotten, doors locked on the wrong people.',
     fix: 'Booking, confirmations, door access and invoicing in one flow.',

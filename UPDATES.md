@@ -128,6 +128,13 @@ Everything that has changed on the site so far, oldest first. Work lives on the 
 
 ---
 
+## 14 Dec 2026
+
+- In the Automation section, the last step of the `match.score` workflow is now called "Matched" instead of "Result".
+- Room Booking's line under its name is shorter so it fits on one line: "bookings, access and invoicing in one flow".
+
+---
+
 ## Still to do
 - Real details for the A/B Testing project.
 - Questions for the CEO:

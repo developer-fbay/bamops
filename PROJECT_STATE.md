@@ -1,7 +1,7 @@
 # Project state: Bamops site
 
 ## Last updated
-2026-12-11
+2026-12-14
 
 ## Currently working on
 - Local dev setup: `.dev.vars` created from the example, values still to be filled in
@@ -22,6 +22,7 @@
 ## Completed Work
 | Date | What | Part |
 |---|---|---|
+| 2026-12-14 | match.score automation: Result step renamed Matched; Room Booking subline shortened; pushed live | Homepage |
 | 2026-12-11 | App sublines under case names, one-line hero label, general tech pills, a different mix per case, vaguer `match.score`, no em dashes; pushed live | Homepage, case pages |
 | 2026-12-09 | Alex's feedback: boutique product studio line, "the firm" removed, vaguer cases with "client:" lines, GTM Engine back as case 04, vaguer automation; pushed live | Homepage, case pages |
 | 2026-12-09 | Local setup: `.dev.vars` created, Pages dev server checked, PROJECT_STATE.md and CLAUDE.md added | Dev setup |
