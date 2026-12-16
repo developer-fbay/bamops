@@ -1,7 +1,7 @@
 # Project state: Bamops site
 
 ## Last updated
-2026-12-14
+2026-12-16
 
 ## Currently working on
 - Local dev setup: `.dev.vars` created from the example, values still to be filled in
@@ -15,13 +15,14 @@
 | Contact form (`contact.js`, `functions/api/contact.js`) | Built and hardened. Not live until the Cloudflare variables are set |
 | n8n workflow "Bamops - Contact Form" | Built and published, needs the webhook secret |
 | Private notes (`functions/_middleware.js`) | Done: `*.md`, `planning/`, `functions/`, dotfiles return 404 |
-| Hosting (Cloudflare Pages project `bamops`) | Deploys `main` to bamops.pages.dev. Custom domain not set |
+| Hosting (Cloudflare Pages project `bamops`) | Deploys `main` to bamops.co.uk and bamops.pages.dev. `www.bamops.co.uk` returns 522 |
 | What we do / How we work sections | Not started |
 | Local dev | `npm run dev` (static, :5173) and `npm run dev:pages` (with functions, :8788) both run |
 
 ## Completed Work
 | Date | What | Part |
 |---|---|---|
+| 2026-12-16 | Homepage meta description says what we do; new footer line; `robots.txt`, `sitemap.xml`, `404.html` and homepage canonical added; pushed live | Homepage, case pages, SEO |
 | 2026-12-14 | match.score automation: Result step renamed Matched; Room Booking subline shortened; pushed live | Homepage |
 | 2026-12-11 | App sublines under case names, one-line hero label, general tech pills, a different mix per case, vaguer `match.score`, no em dashes; pushed live | Homepage, case pages |
 | 2026-12-09 | Alex's feedback: boutique product studio line, "the firm" removed, vaguer cases with "client:" lines, GTM Engine back as case 04, vaguer automation; pushed live | Homepage, case pages |
@@ -42,15 +43,16 @@
 - Fill in `.dev.vars` and test the form locally against the n8n Test URL
 - Set the Cloudflare Pages secrets (Production, and Preview if wanted), then redeploy
 - Add EV lead bot to `#bamops-contact-form`; optionally add the Slack fallback webhook
-- Cloudflare rate-limiting rule on `/api/contact` once the custom domain is on Cloudflare
+- Cloudflare rate-limiting rule on `/api/contact` (the custom domain is now on Cloudflare)
 - Real copy for the A/B Testing case
 - Real figures for The Brain's front-office and back-office hours saved
 - GTM Engine copy: confirm what it does ("end to end", "market to meeting" and the client line are unconfirmed)
 - Swap PHP / Laravel into the tech pills of any case built with them
+- SEO: fix `www` in Cloudflare; add the site to Google Search Console, submit the sitemap and request indexing. New case pages need a line in `sitemap.xml`
 - 1200×630 share image
 - What we do and How we work sections, then the polish tasks in `planning/tasks.md`
 
 ## Blockers & Notes
-- Waiting on the CEO: can FBX Capital and Funding Bay be named, which projects can be shown, copy sign-off, and is the domain `bamops.co.uk`
+- Waiting on the CEO: can FBX Capital and Funding Bay be named, which projects can be shown, and copy sign-off
 - Local tests with the n8n Production URL post real messages into Slack
 - `UPDATES.md` is the plain-English changelog for the team; setup details are in `CONTACT-FORM.md`

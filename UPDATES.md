@@ -135,13 +135,22 @@ Everything that has changed on the site so far, oldest first. Work lives on the 
 
 ---
 
+## 16 Dec 2026
+
+- The description Google and link previews show for the home page now says what we do: "Bamops is a boutique product studio. We plan, build and deploy custom software, AI tools and automation that businesses run on. So far, it has held." The page title is unchanged.
+- The footer on every page now reads "We plan, build, deploy and on to the next." "London · Cape Town" stays next to it.
+- Set up for Google: the site now has its own `robots.txt` and a `sitemap.xml` listing the home page and the six case pages. The home page tells Google that `bamops.co.uk` is its main address.
+- Addresses that don't exist now show a "Page not found" page instead of the home page, so old links can drop off Google.
+
+---
+
 ## Still to do
 - Real details for the A/B Testing project.
 - Questions for the CEO:
   - Can FBX Capital and Funding Bay be named? (Footer links are still there.)
   - Which projects are OK to show?
   - Is the copy signed off?
-  - Is the domain `bamops.co.uk`?
 - Contact form: the Slack channel `#bamops-contact-form` is set up in the Legends EOR Slack, next to the Effer Ventures one. The n8n workflow is published and needs the webhook secret. Still to do: add EV lead bot to the channel, set the Cloudflare variables and the rate-limiting rule, and optionally add the Slack fallback webhook (steps in `CONTACT-FORM.md`).
+- Getting on Google: add `bamops.co.uk` to Google Search Console, submit `https://bamops.co.uk/sitemap.xml` and ask for the home page to be indexed. `www.bamops.co.uk` also needs adding in Cloudflare; it does not load. Add new case pages to `sitemap.xml`.
 - A proper 1200×630 share image for link previews.
 - Remaining planned sections: What we do, How we work, plus the polish and launch tasks in `planning/tasks.md`.
