@@ -74,7 +74,7 @@
     </div>
     <p class="ai-toast" role="status"></p>
   </form>
-  <p class="ai-fine">Bamops can make mistakes. Never the same one twice.</p>`;
+  <p class="ai-fine">Bamops can make mistakes. Never the same one twice.<br>How we use your details: <a href="/privacy-policy">privacy policy</a>.</p>`;
 
   const $ = (s) => mount.querySelector(s);
   const form = $('.ai-box');

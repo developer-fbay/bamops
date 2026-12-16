@@ -1327,11 +1327,21 @@ footer {
   display: block;
   opacity: 0.85;
 }
-footer span:last-child {
+footer > span:last-of-type {
   margin-left: auto;
 }
 footer .slogan {
   color: var(--fg);
+}
+footer a,
+.ai-fine a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+footer a:hover,
+.ai-fine a:hover {
+  color: var(--acc);
 }
 
 /* mode toggle + terminal */
@@ -1800,6 +1810,13 @@ body.term-on :focus-visible {
     margin-top: 10px;
   }
   .wu {
+    margin-left: 0;
+  }
+  /* The slogan takes a line of its own, so the year and privacy link stay together below. */
+  footer .slogan {
+    flex-basis: 100%;
+  }
+  footer > span:last-of-type {
     margin-left: 0;
   }
   /* Two lines held open: the longest headline wraps here and the rest do not. */

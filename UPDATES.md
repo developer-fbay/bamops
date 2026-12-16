@@ -141,6 +141,7 @@ Everything that has changed on the site so far, oldest first. Work lives on the 
 - The footer on every page now reads "We plan, build, deploy and on to the next." "London · Cape Town" stays next to it.
 - Set up for Google: the site now has its own `robots.txt` and a `sitemap.xml` listing the home page and the six case pages. The home page tells Google that `bamops.co.uk` is its main address.
 - Addresses that don't exist now show a "Page not found" page instead of the home page, so old links can drop off Google.
+- New privacy policy page (`/privacy-policy`), linked from every footer and under the contact form. The footer link sits on the right, after "© 2026". It is based on the Effer Ventures policy, UK only, under Bamops Limited (company number 14702542). The wording still needs sign-off.
 
 ---
 
@@ -152,5 +153,6 @@ Everything that has changed on the site so far, oldest first. Work lives on the 
   - Is the copy signed off?
 - Contact form: the Slack channel `#bamops-contact-form` is set up in the Legends EOR Slack, next to the Effer Ventures one. The n8n workflow is published and needs the webhook secret. Still to do: add EV lead bot to the channel, set the Cloudflare variables and the rate-limiting rule, and optionally add the Slack fallback webhook (steps in `CONTACT-FORM.md`).
 - Getting on Google: add `bamops.co.uk` to Google Search Console, submit `https://bamops.co.uk/sitemap.xml` and ask for the home page to be indexed. `www.bamops.co.uk` also needs adding in Cloudflare; it does not load. Add new case pages to `sitemap.xml`.
+- Email: `bamops.co.uk` has no mail (MX) records, so `enquiries@bamops.co.uk` and `contact@bamops.co.uk` can't receive email yet.
 - A proper 1200×630 share image for link previews.
 - Remaining planned sections: What we do, How we work, plus the polish and launch tasks in `planning/tasks.md`.

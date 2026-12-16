@@ -17,12 +17,13 @@
 | Private notes (`functions/_middleware.js`) | Done: `*.md`, `planning/`, `functions/`, dotfiles return 404 |
 | Hosting (Cloudflare Pages project `bamops`) | Deploys `main` to bamops.co.uk and bamops.pages.dev. `www.bamops.co.uk` returns 522 |
 | What we do / How we work sections | Not started |
+| Privacy policy (`privacy-policy.html`, `legal.css`) | Live at `/privacy-policy`. Still needs sign-off and a working `enquiries@bamops.co.uk` |
 | Local dev | `npm run dev` (static, :5173) and `npm run dev:pages` (with functions, :8788) both run |
 
 ## Completed Work
 | Date | What | Part |
 |---|---|---|
-| 2026-12-16 | Homepage meta description says what we do; new footer line; `robots.txt`, `sitemap.xml`, `404.html` and homepage canonical added; pushed live | Homepage, case pages, SEO |
+| 2026-12-16 | Homepage meta description says what we do; new footer line; `robots.txt`, `sitemap.xml`, `404.html`, homepage canonical and privacy policy added; pushed live | Homepage, case pages, SEO |
 | 2026-12-14 | match.score automation: Result step renamed Matched; Room Booking subline shortened; pushed live | Homepage |
 | 2026-12-11 | App sublines under case names, one-line hero label, general tech pills, a different mix per case, vaguer `match.score`, no em dashes; pushed live | Homepage, case pages |
 | 2026-12-09 | Alex's feedback: boutique product studio line, "the firm" removed, vaguer cases with "client:" lines, GTM Engine back as case 04, vaguer automation; pushed live | Homepage, case pages |
@@ -48,11 +49,12 @@
 - Real figures for The Brain's front-office and back-office hours saved
 - GTM Engine copy: confirm what it does ("end to end", "market to meeting" and the client line are unconfirmed)
 - Swap PHP / Laravel into the tech pills of any case built with them
-- SEO: fix `www` in Cloudflare; add the site to Google Search Console, submit the sitemap and request indexing. New case pages need a line in `sitemap.xml`
+- Email: `bamops.co.uk` has no MX records, so `enquiries@` and `contact@` can't receive mail. Set up Cloudflare Email Routing or Google Workspace
+- SEO: fix `www` in Cloudflare (proxy the `www` record, then add a redirect rule); add the site to Google Search Console, submit the sitemap and request indexing. New case pages need a line in `sitemap.xml`
 - 1200×630 share image
 - What we do and How we work sections, then the polish tasks in `planning/tasks.md`
 
 ## Blockers & Notes
-- Waiting on the CEO: can FBX Capital and Funding Bay be named, which projects can be shown, and copy sign-off
+- Waiting on the CEO: can FBX Capital and Funding Bay be named, which projects can be shown, copy sign-off, and the privacy policy (group data sharing, South Africa access, how long enquiries are kept)
 - Local tests with the n8n Production URL post real messages into Slack
 - `UPDATES.md` is the plain-English changelog for the team; setup details are in `CONTACT-FORM.md`

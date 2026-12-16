@@ -1,0 +1,60 @@
+/* Privacy policy. Loaded after styles.css and case.css; everything here is prefixed legal. */
+.legal-head {
+  margin-top: clamp(32px, 6vh, 56px);
+}
+.legal-head h1 {
+  font: 400 clamp(38px, 6vw, 72px)/1.02 var(--sans);
+  letter-spacing: -0.04em;
+}
+.legal-head p {
+  margin-top: 18px;
+  color: var(--fg-2);
+}
+.legal {
+  max-width: 68ch;
+  margin: clamp(40px, 7vh, 64px) 0 clamp(64px, 12vh, 112px);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--fg-2);
+}
+.legal h2 {
+  margin: 48px 0 0;
+  font: 500 20px/1.35 var(--sans);
+  letter-spacing: -0.015em;
+  color: var(--fg);
+}
+.legal h2:first-child {
+  margin-top: 0;
+}
+.legal p,
+.legal ul {
+  margin-top: 14px;
+}
+.legal li {
+  position: relative;
+  padding-left: 20px;
+}
+.legal li + li {
+  margin-top: 8px;
+}
+.legal li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.75em;
+  width: 5px;
+  height: 5px;
+  background: var(--acc);
+}
+.legal strong {
+  font-weight: 500;
+  color: var(--fg);
+}
+.legal a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal a:hover {
+  color: var(--acc);
+}
