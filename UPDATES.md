@@ -137,7 +137,7 @@ Everything that has changed on the site so far, oldest first. Work lives on the 
 
 ## 16 Dec 2026
 
-- The description Google and link previews show for the home page now says what we do: "Bamops is a boutique product studio. We plan, build and deploy custom software, AI tools and automation that businesses run on. So far, it has held." The page title is unchanged.
+- The description Google and link previews show for the home page now says what we do: "Bamops is a boutique product studio. We build custom software, AI tools and automation that businesses run on. So far, it has held." The page title is unchanged.
 - The footer on every page now reads "We plan, build, deploy and on to the next." "London · Cape Town" stays next to it.
 - Set up for Google: the site now has its own `robots.txt` and a `sitemap.xml` listing the home page and the six case pages. The home page tells Google that `bamops.co.uk` is its main address.
 - Addresses that don't exist now show a "Page not found" page instead of the home page, so old links can drop off Google.
