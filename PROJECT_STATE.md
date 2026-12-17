@@ -1,7 +1,7 @@
 # Project state: Bamops site
 
 ## Last updated
-2026-12-16
+2026-12-17
 
 ## Currently working on
 - Email for `bamops.co.uk`: no MX records yet, so `enquiries@` and `contact@` can't receive mail
@@ -16,7 +16,7 @@
 | Contact form (`contact.js`, `functions/api/contact.js`) | Built and hardened. The live site issues form tokens, so a signing secret is set in Cloudflare. A full send to Slack is not confirmed |
 | n8n workflow "Bamops - Contact Form" | Built and published. Webhook secret not confirmed |
 | Privacy policy (`privacy-policy.html`, `legal.css`) | Live at `/privacy-policy`, signed off. Its contact address, `enquiries@bamops.co.uk`, can't receive mail yet |
-| SEO (`robots.txt`, `sitemap.xml`, `404.html`, canonicals) | Live. Site added to Google Search Console |
+| SEO (`robots.txt`, `sitemap.xml`, `404.html`, canonicals) | Live. Site added to Google Search Console. Google shows the new title and description; its favicon is still the old one |
 | Private notes (`functions/_middleware.js`) | Done: `*.md`, `planning/`, `functions/`, dotfiles return 404 |
 | Hosting (Cloudflare Pages project `bamops`) | Deploys `main` to bamops.co.uk (the main address) and bamops.pages.dev. `www.bamops.co.uk` redirects to bamops.co.uk |
 | What we do / How we work sections | Not started |
@@ -25,6 +25,7 @@
 ## Completed Work
 | Date | What | Part |
 |---|---|---|
+| 2026-12-17 | Favicons Google can use: `favicon.ico` plus 96px and 192px PNGs, listed first on every page. Google still showed the old BAM icon | SEO |
 | 2026-12-16 | `UPDATES.md` merged into this file and deleted | Notes |
 | 2026-12-16 | `www` redirects to bamops.co.uk; site added to Google Search Console | Hosting, SEO |
 | 2026-12-16 | Privacy policy, based on the Effer Ventures one but UK only, under Bamops Limited (company number 14702542); linked from every footer and under the contact form | Privacy policy |
